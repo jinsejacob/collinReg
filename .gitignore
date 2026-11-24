@@ -1,0 +1,15 @@
+# R and RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# jamovi build files (made again by jmvtools::install())
+build/
+dist/
+temp/
+*.jmo
+.Rproj.user
+.httr-oauth
+.DS_Store
+.quarto

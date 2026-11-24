@@ -1,0 +1,114 @@
+title: Ridge Regression
+name: ridge
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Dependent Variable
+        children:
+          - type: VariablesListBox
+            name: dep
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Covariates
+        children:
+          - type: VariablesListBox
+            name: covs
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Factors
+        children:
+          - type: VariablesListBox
+            name: factors
+            isTarget: true
+  - type: CollapseBox
+    label: Ridge Settings
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: Label
+            label: Biasing parameter k
+            children:
+              - type: RadioButton
+                name: kMethod_auto
+                optionName: kMethod
+                optionPart: auto
+              - type: RadioButton
+                name: kMethod_manual
+                optionName: kMethod
+                optionPart: manual
+                children:
+                  - type: TextBox
+                    name: kValue
+                    label: k =
+                    format: number
+                    enable: (kMethod_manual)
+  - type: CollapseBox
+    label: Model Fit
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: Label
+            label: Fit Measures
+            children:
+              - type: CheckBox
+                name: r2
+              - type: CheckBox
+                name: rmse
+              - type: CheckBox
+                name: rse
+  - type: CollapseBox
+    label: Model Coefficients
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: stdEst
+          - type: CheckBox
+            name: olsEst
+  - type: CollapseBox
+    label: Collinearity Diagnostics
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: collinTable
+          - type: CheckBox
+            name: cnTable
+          - type: CheckBox
+            name: tracePlot
+  - type: CollapseBox
+    label: Residual Plots
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: qqPlot
+          - type: CheckBox
+            name: resPlots

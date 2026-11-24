@@ -1,0 +1,262 @@
+---
+name:  raise
+title: Raise Regression
+jrs:   '1.1'
+
+clearWith:
+    - dep
+    - covs
+    - factors
+    - method
+    - threshold
+
+items:
+    - name: modelFit
+      title: Model Fit Measures
+      type: Table
+      rows: 1
+      columns:
+        - name: r
+          title: R
+          type: number
+          visible: (r)
+        - name: r2
+          title: "R²"
+          type: number
+          visible: (r2)
+        - name: r2Adj
+          title: "Adjusted R²"
+          type: number
+          visible: (r2Adj)
+        - name: aic
+          title: AIC
+          type: number
+          visible: (aic)
+        - name: bic
+          title: BIC
+          type: number
+          visible: (bic)
+        - name: rmse
+          title: RMSE
+          type: number
+          visible: (rmse)
+        - name: rse
+          title: Residual SE
+          type: number
+          visible: (rse)
+        - name: f
+          title: F
+          type: number
+          superTitle: Overall Model Test
+          visible: (modelTest)
+        - name: df1
+          title: df1
+          type: integer
+          superTitle: Overall Model Test
+          visible: (modelTest)
+        - name: df2
+          title: df2
+          type: integer
+          superTitle: Overall Model Test
+          visible: (modelTest)
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+          superTitle: Overall Model Test
+          visible: (modelTest)
+
+    - name: coef
+      title: Model Coefficients
+      type: Table
+      clearWith:
+        - ciWidth
+        - ciWidthStdEst
+      columns:
+        - name: term
+          title: Predictor
+          type: text
+        - name: est
+          title: Estimate
+          type: number
+        - name: se
+          title: SE
+          type: number
+        - name: lower
+          title: Lower
+          type: number
+          superTitle: Confidence Interval
+          visible: (ci)
+        - name: upper
+          title: Upper
+          type: number
+          superTitle: Confidence Interval
+          visible: (ci)
+        - name: t
+          title: t
+          type: number
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+        - name: stdEst
+          title: Stand. Estimate
+          type: number
+          visible: (stdEst)
+        - name: stdLower
+          title: Lower
+          type: number
+          superTitle: Confidence Interval
+          visible: (stdEst && ciStdEst)
+        - name: stdUpper
+          title: Upper
+          type: number
+          superTitle: Confidence Interval
+          visible: (stdEst && ciStdEst)
+
+    - name: raised
+      title: Raise Parameters
+      type: Table
+      refs:
+        - raiseR
+        - Garcia2011
+        - Jacob2023a
+        - Jacob2023b
+      columns:
+        - name: var
+          title: Raised variable
+          type: text
+        - name: k
+          title: Raise parameter
+          type: number
+
+    - name: collin
+      title: Collinearity Statistics
+      type: Table
+      visible: (collinTable)
+      columns:
+        - name: var
+          title: ""
+          type: text
+        - name: vifBefore
+          title: Before
+          type: number
+          superTitle: VIF
+        - name: vifAfter
+          title: After
+          type: number
+          superTitle: VIF
+        - name: svifBefore
+          title: Before
+          type: number
+          superTitle: SVIF
+        - name: svifAfter
+          title: After
+          type: number
+          superTitle: SVIF
+
+    - name: cn
+      title: Condition Number
+      type: Table
+      visible: (cnTable)
+      rows: 1
+      columns:
+        - name: before
+          title: Before raising
+          type: number
+        - name: after
+          title: After raising
+          type: number
+
+    - name: vifPlot
+      title: VIF Before and After Raising
+      type: Image
+      width: 600
+      height: 420
+      renderFun: .vifPlot
+      visible: (vifPlot)
+
+    - name: durbin
+      title: Durbin–Watson Test for Autocorrelation
+      type: Table
+      rows: 1
+      visible: (durbin)
+      columns:
+        - name: autoCor
+          title: Autocorrelation
+          type: number
+        - name: dw
+          title: DW Statistic
+          type: number
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+
+    - name: homo
+      title: Heteroskedasticity Tests
+      type: Table
+      rows: 2
+      visible: (homo)
+      columns:
+        - name: test
+          title: Test
+          type: text
+        - name: stat
+          title: Statistic
+          type: number
+        - name: df
+          title: df
+          type: integer
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+
+    - name: norm
+      title: Normality Test (Shapiro–Wilk)
+      type: Table
+      rows: 1
+      visible: (norm)
+      columns:
+        - name: stat
+          title: Statistic
+          type: number
+        - name: p
+          title: p
+          type: number
+          format: zto,pvalue
+
+    - name: qqPlot
+      title: Q-Q Plot
+      type: Image
+      width: 550
+      height: 450
+      renderFun: .qqPlot
+      visible: (qqPlot)
+
+    - name: resPlot
+      title: Residuals vs Fitted
+      type: Image
+      width: 550
+      height: 450
+      renderFun: .resPlot
+      visible: (resPlots)
+
+    - name: slPlot
+      title: Scale-Location
+      type: Image
+      width: 550
+      height: 450
+      renderFun: .slPlot
+      visible: (resPlots)
+
+    - name: cooksPlot
+      title: Cook's Distance
+      type: Image
+      width: 600
+      height: 420
+      renderFun: .cooksPlot
+      visible: (cooks)
+
+...

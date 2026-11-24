@@ -1,0 +1,115 @@
+---
+name:  liu
+title: Liu Regression
+jrs:   '1.1'
+
+clearWith:
+    - dep
+    - covs
+    - factors
+    - dMethod
+    - dValue
+    - clip
+
+items:
+    - name: param
+      title: Biasing Parameter
+      type: Table
+      refs:
+        - raiseR
+        - Liu1993
+      rows: 1
+      columns:
+        - name: method
+          title: Method
+          type: text
+        - name: value
+          title: "d"
+          type: number
+
+    - name: modelFit
+      title: Model Fit Measures
+      type: Table
+      rows: 1
+      columns:
+        - name: r2
+          title: "R²"
+          type: number
+          visible: (r2)
+        - name: rmse
+          title: RMSE
+          type: number
+          visible: (rmse)
+        - name: rse
+          title: Residual SE
+          type: number
+          visible: (rse)
+
+    - name: coef
+      title: Model Coefficients
+      type: Table
+      columns:
+        - name: term
+          title: Predictor
+          type: text
+        - name: est
+          title: Estimate
+          type: number
+        - name: se
+          title: Approx. SE
+          type: number
+        - name: stdEst
+          title: Stand. Estimate
+          type: number
+          visible: (stdEst)
+        - name: ols
+          title: OLS Estimate
+          type: number
+          visible: (olsEst)
+
+    - name: collin
+      title: Collinearity Statistics (predictors)
+      type: Table
+      visible: (collinTable)
+      columns:
+        - name: var
+          title: ""
+          type: text
+        - name: vif
+          title: VIF
+          type: number
+
+    - name: cn
+      title: Condition Number (predictors)
+      type: Table
+      visible: (cnTable)
+      rows: 1
+      columns:
+        - name: cn
+          title: Condition number
+          type: number
+
+    - name: tracePlot
+      title: Liu Trace
+      type: Image
+      width: 600
+      height: 450
+      renderFun: .tracePlot
+      visible: (tracePlot)
+
+    - name: qqPlot
+      title: Q-Q Plot
+      type: Image
+      width: 550
+      height: 450
+      renderFun: .qqPlot
+      visible: (qqPlot)
+
+    - name: resPlot
+      title: Residuals vs Fitted
+      type: Image
+      width: 550
+      height: 450
+      renderFun: .resPlot
+      visible: (resPlots)
+...

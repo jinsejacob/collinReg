@@ -1,0 +1,45 @@
+---
+title: collinReg
+name: collinReg
+version: 0.1.0
+jms: '1.0'
+authors:
+  - Jinse Jacob
+maintainer: Jinse Jacob <jinsejacob@hotmail.com>
+date: '2026-11-24'
+type: R
+description: >-
+  Regression methods for multicollinearity: Raise, Ridge and Liu regression,
+  with VIF and condition number diagnostics. Uses the raiseR package.
+analyses:
+  - title: Raise Regression
+    name: raise
+    ns: collinReg
+    category: analyses
+    menuGroup: collinReg
+    menuTitle: Raise Regression
+    description: >-
+      Raise regression for linear models with multicollinearity (Jacob and
+      Varadharajan, 2022, 2023). Uses the raiseR package.
+  - title: Liu Regression
+    name: liu
+    ns: collinReg
+    category: analyses
+    menuGroup: collinReg
+    menuTitle: Liu Regression
+    description: >-
+      Liu regression (Liu, 1993) for linear models with multicollinearity. Uses
+      the raiseR package.
+  - title: Ridge Regression
+    name: ridge
+    ns: collinReg
+    category: analyses
+    menuGroup: collinReg
+    menuTitle: Ridge Regression
+    description: >-
+      Ridge regression (Hoerl and Kennard, 1970) for linear models with
+      multicollinearity. Uses the raiseR package.
+usesNative: true
+minApp: 1.0.8
+
+...

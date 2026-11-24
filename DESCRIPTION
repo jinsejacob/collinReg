@@ -1,0 +1,15 @@
+Package: collinReg
+Type: Package
+Title: Regression Methods for Multicollinearity in 'jamovi'
+Version: 0.1.0
+Author: Jinse Jacob
+Maintainer: Jinse Jacob <jinsejacob@hotmail.com>
+Description: A 'jamovi' module for regression under multicollinearity.
+    Provides Raise Regression, Ridge Regression and Liu Regression,
+    together with the Variance Inflation Factor and the Condition Number,
+    using the 'raiseR' package.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Imports: jmvcore (>= 0.8.5), R6, raiseR, lmtest, car, ggplot2
+Remotes: jinsejacob/raiseR@v0.1.0

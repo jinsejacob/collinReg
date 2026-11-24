@@ -1,0 +1,66 @@
+---
+refs:
+    raiseR:
+        type: 'software'
+        author: 'Jacob, J.'
+        year: 2026
+        title: 'raiseR: Raise regression and related methods for multicollinearity'
+        publisher: '[R package]'
+        url: https://CRAN.R-project.org/package=raiseR
+
+    Garcia2011:
+        type: 'article'
+        author: 'García, C. G., Pérez, J. G., & Liria, J. S.'
+        year: 2011
+        title: 'The raise method. An alternative procedure to estimate the parameters in presence of collinearity'
+        publisher: 'Quality & Quantity'
+        volume: 45
+        pages: 403-423
+
+    Jacob2023a:
+        type: 'article'
+        author: 'Jacob, J., & Varadharajan, R.'
+        year: 2023
+        title: 'Simultaneous raise regression: A novel approach to combating collinearity in linear regression models'
+        publisher: 'Quality & Quantity'
+        volume: 57
+        pages: 4365-4386
+        url: https://doi.org/10.1007/s11135-022-01557-9
+
+    Jacob2023b:
+        type: 'article'
+        author: 'Jacob, J., & Varadharajan, R.'
+        year: 2023
+        title: 'Raise estimation: An alternative approach in the presence of problematic multicollinearity'
+        publisher: 'Mathematics and Statistics'
+        volume: 11
+        pages: 51-64
+        url: https://doi.org/10.13189/ms.2023.110106
+
+    Hoerl1970:
+        type: 'article'
+        author: 'Hoerl, A. E., & Kennard, R. W.'
+        year: 1970
+        title: 'Ridge regression: Biased estimation for nonorthogonal problems'
+        publisher: 'Technometrics'
+        volume: 12
+        pages: 55-67
+
+    Hoerl1981:
+        type: 'article'
+        author: 'Hoerl, A. E., & Kennard, R. W.'
+        year: 1981
+        title: 'Ridge regression—1980: Advances, algorithms, and applications'
+        publisher: 'American Journal of Mathematical and Management Sciences'
+        volume: 1
+        pages: 5-83
+
+    Liu1993:
+        type: 'article'
+        author: 'Liu, K.'
+        year: 1993
+        title: 'A new class of biased estimate in linear regression'
+        publisher: 'Communications in Statistics - Theory and Methods'
+        volume: 22
+        pages: 393-402
+...

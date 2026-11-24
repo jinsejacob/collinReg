@@ -1,0 +1,122 @@
+---
+name:  liu
+title: Liu Regression
+menuGroup: collinReg
+version: '0.1.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Liu regression (Liu, 1993) for linear models with multicollinearity. Uses the raiseR package.
+
+options:
+    - name: data
+      type: Data
+
+    - name: dep
+      title: Dependent Variable
+      type: Variable
+      suggested:
+        - continuous
+      permitted:
+        - numeric
+
+    - name: covs
+      title: Covariates
+      type: Variables
+      suggested:
+        - continuous
+      permitted:
+        - numeric
+
+    - name: factors
+      title: Factors
+      type: Variables
+      rejectUnusedLevels: true
+      suggested:
+        - nominal
+      permitted:
+        - factor
+
+# ---- Liu settings -----------------------------------------------------
+
+    - name: dMethod
+      title: Biasing parameter d
+      type: List
+      options:
+        - name: dopt
+          title: Optimal (MSE-minimizing)
+        - name: dmm
+          title: Liu (1993) formula
+        - name: manual
+          title: Fixed value
+      default: dopt
+
+    - name: dValue
+      title: d
+      type: Number
+      default: 0.5
+
+    - name: clip
+      title: Keep automatic d between 0 and 1
+      type: Bool
+      default: true
+
+# ---- Model fit --------------------------------------------------------
+
+    - name: r2
+      title: R²
+      type: Bool
+      default: true
+
+    - name: rmse
+      title: RMSE
+      type: Bool
+      default: false
+
+    - name: rse
+      title: Residual SE
+      type: Bool
+      default: true
+
+# ---- Model coefficients -----------------------------------------------
+
+    - name: stdEst
+      title: Standardized estimate
+      type: Bool
+      default: false
+
+    - name: olsEst
+      title: OLS estimate (for comparison)
+      type: Bool
+      default: false
+
+# ---- Collinearity -----------------------------------------------------
+
+    - name: collinTable
+      title: VIF
+      type: Bool
+      default: true
+
+    - name: cnTable
+      title: Condition number
+      type: Bool
+      default: true
+
+    - name: tracePlot
+      title: Trace plot
+      type: Bool
+      default: false
+
+# ---- Residual plots ---------------------------------------------------
+
+    - name: qqPlot
+      title: Q-Q plot of residuals
+      type: Bool
+      default: false
+
+    - name: resPlots
+      title: Residuals vs fitted
+      type: Bool
+      default: false
+...

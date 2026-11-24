@@ -1,0 +1,186 @@
+---
+name:  raise
+title: Raise Regression
+menuGroup: collinReg
+version: '0.1.0'
+jas: '1.2'
+
+description:
+    main: >-
+        Raise regression for linear models with multicollinearity
+        (Jacob and Varadharajan, 2022, 2023). Uses the raiseR package.
+
+options:
+    - name: data
+      type: Data
+
+    - name: dep
+      title: Dependent Variable
+      type: Variable
+      suggested:
+        - continuous
+      permitted:
+        - numeric
+
+    - name: covs
+      title: Covariates
+      type: Variables
+      suggested:
+        - continuous
+      permitted:
+        - numeric
+
+    - name: factors
+      title: Factors
+      type: Variables
+      rejectUnusedLevels: true
+      suggested:
+        - nominal
+      permitted:
+        - factor
+
+# ---- Raise settings ---------------------------------------------------
+
+    - name: method
+      title: Raise method
+      type: List
+      options:
+        - name: sequential
+          title: Sequential
+        - name: simultaneous
+          title: Simultaneous
+      default: sequential
+
+    - name: threshold
+      title: VIF threshold
+      type: Number
+      min: 1
+      default: 10
+
+# ---- Model fit --------------------------------------------------------
+
+    - name: r
+      title: R
+      type: Bool
+      default: false
+
+    - name: r2
+      title: R²
+      type: Bool
+      default: true
+
+    - name: r2Adj
+      title: Adjusted R²
+      type: Bool
+      default: true
+
+    - name: aic
+      title: AIC
+      type: Bool
+      default: false
+
+    - name: bic
+      title: BIC
+      type: Bool
+      default: false
+
+    - name: rmse
+      title: RMSE
+      type: Bool
+      default: false
+
+    - name: rse
+      title: Residual SE
+      type: Bool
+      default: true
+
+    - name: modelTest
+      title: F test
+      type: Bool
+      default: true
+
+# ---- Model coefficients -----------------------------------------------
+
+    - name: ci
+      title: Confidence interval
+      type: Bool
+      default: false
+
+    - name: ciWidth
+      title: Confidence level
+      type: Number
+      min: 50
+      max: 99.9
+      default: 95
+
+    - name: stdEst
+      title: Standardized estimate
+      type: Bool
+      default: false
+
+    - name: ciStdEst
+      title: Confidence interval
+      type: Bool
+      default: false
+
+    - name: ciWidthStdEst
+      title: Confidence level
+      type: Number
+      min: 50
+      max: 99.9
+      default: 95
+
+# ---- Collinearity -----------------------------------------------------
+
+    - name: collinTable
+      title: VIF and SVIF (before and after)
+      type: Bool
+      default: true
+
+    - name: cnTable
+      title: Condition number (before and after)
+      type: Bool
+      default: true
+
+    - name: vifPlot
+      title: VIF plot
+      type: Bool
+      default: false
+
+    - name: vifLog
+      title: Log scale
+      type: Bool
+      default: false
+
+# ---- Assumption checks and data summary -------------------------------
+
+    - name: durbin
+      title: Autocorrelation test
+      type: Bool
+      default: false
+
+    - name: homo
+      title: Heteroskedasticity test
+      type: Bool
+      default: false
+
+    - name: norm
+      title: Normality test
+      type: Bool
+      default: false
+
+    - name: qqPlot
+      title: Q-Q plot of residuals
+      type: Bool
+      default: false
+
+    - name: resPlots
+      title: Residual plots
+      type: Bool
+      default: false
+
+    - name: cooks
+      title: Cook's distance plot
+      type: Bool
+      default: false
+...
