@@ -27,6 +27,9 @@ icon (top right) → **jamovi library** → find *collinReg* → **Install**.
 
 ## References
 
+- García, C. G., Pérez, J. G. and Liria, J. S. (2011). The raise method. An
+  alternative procedure to estimate the parameters in presence of collinearity.
+  *Quality & Quantity*, 45(2), 403-423.
 - Jacob, J. and Varadharajan, R. (2023). Simultaneous raise regression: a novel
   approach to combating collinearity in linear regression models.
   *Quality & Quantity*, 57(5), 4365-4386. <https://doi.org/10.1007/s11135-022-01557-9>
@@ -35,6 +38,9 @@ icon (top right) → **jamovi library** → find *collinReg* → **Install**.
   *Mathematics and Statistics*, 11(1), 51-64. <https://doi.org/10.13189/ms.2023.110106>
 - Hoerl, A. E. and Kennard, R. W. (1970). Ridge regression: Biased estimation
   for nonorthogonal problems. *Technometrics*, 12(1), 55-67.
+- Hoerl, A. E. and Kennard, R. W. (1981). Ridge regression-1980: Advances,
+  algorithms, and applications. *American Journal of Mathematical and
+  Management Sciences*, 1(1), 5-83.
 - Liu, K. (1993). A new class of biased estimate in linear regression.
   *Communications in Statistics - Theory and Methods*, 22(2), 393-402.
 
